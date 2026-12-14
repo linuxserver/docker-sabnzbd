@@ -18,14 +18,13 @@ ENV HOME="/config" \
 RUN \
   echo "**** install packages ****" && \
   apk add -U --update --no-cache --virtual=build-dependencies \
-    autoconf \
-    automake \
     build-base \
     libffi-dev \
     openssl-dev \
     python3-dev && \
   apk add  -U --update --no-cache \
     7zip \
+    grep \
     python3 && \
   echo "**** install sabnzbd ****" && \
   if [ -z ${SABNZBD_VERSION+x} ]; then \
@@ -47,22 +46,6 @@ RUN \
   pip install -U --no-cache-dir --find-links https://wheel-index.linuxserver.io/alpine-3.24/ -r requirements.txt && \
   echo "**** build sab translations ****" && \
   python3 tools/make_mo.py && \
-  echo "**** install par2cmdline-turbo from source ****" && \
-  PAR2_VERSION=$(curl -s https://api.github.com/repos/animetosho/par2cmdline-turbo/releases/latest \
-    | jq -r '.tag_name'); \
-  mkdir /tmp/par2cmdline && \
-  curl -o \
-    /tmp/par2cmdline.tar.gz -L \
-    "https://github.com/animetosho/par2cmdline-turbo/archive/${PAR2_VERSION}.tar.gz" && \
-  tar xf \
-    /tmp/par2cmdline.tar.gz -C \
-    /tmp/par2cmdline --strip-components=1 && \
-  cd /tmp/par2cmdline && \
-  ./automake.sh && \
-  ./configure && \
-  make && \
-  make check && \
-  make install && \
   printf "Linuxserver.io version: ${VERSION}\nBuild-date: ${BUILD_DATE}" > /build_version && \
   echo "**** cleanup ****" && \
   apk del --purge \
