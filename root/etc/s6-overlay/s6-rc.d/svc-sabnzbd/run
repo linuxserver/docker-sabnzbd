@@ -6,16 +6,16 @@ if [[ -f "/config/sabnzbd.ini" ]]; then
 fi
 
 case ${CONFIGURED_HOST} in
-    "" | :: | 127.0.0.1 | ::1 | localhost)
+    "" | 0.0.0.0 | :: | 127.0.0.1 | ::1 | localhost)
       if ip -6 addr show | grep -q 'inet6'; then
-          FAMILY=::
+          ADDRESS=::
       else
-          FAMILY=0.0.0.0
+          ADDRESS=0.0.0.0
       fi
     ;;
     *)
       if ip addr | grep -qP "inet6? ${CONFIGURED_HOST}" 2>/dev/null; then
-        FAMILY=${CONFIGURED_HOST}
+        ADDRESS=${CONFIGURED_HOST}
       else
         echo "ERROR: Bind address is configured as ${CONFIGURED_HOST} in sabnzdb.ini but"
         echo "       no such interface exists in the container. Cannot start Sabnzbd."
@@ -34,10 +34,10 @@ if [[ -z ${LSIO_NON_ROOT_USER} ]]; then
     exec \
         s6-notifyoncheck -d -n 300 -w 1000 \
             s6-setuidgid abc python3 /app/sabnzbd/SABnzbd.py \
-            --config-file /config --server "${FAMILY}"
+            --config-file /config --server "${ADDRESS}"
 else
     exec \
         s6-notifyoncheck -d -n 300 -w 1000 \
             python3 /app/sabnzbd/SABnzbd.py \
-            --config-file /config --server "${FAMILY}"
+            --config-file /config --server "${ADDRESS}"
 fi

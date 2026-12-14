@@ -2,7 +2,7 @@
 
 if [[ -f "/config/sabnzbd.ini" ]]; then
     CONFIGURED_HOST=$(grep -Poz '(?s)\[misc\].*?\nhost\s*=\K(\N+)' /config/sabnzbd.ini 2>/dev/null | tr -d '\0" ')
-    if [[ ${CONFIGURED_HOST} =~ \"\"|::|127.0.0.1|::1 ]]; then
+    if [[ ${CONFIGURED_HOST} =~ \"\"|0.0.0.0|::|127.0.0.1|::1 ]]; then
       CONFIGURED_HOST='localhost'
     fi
     WEBUI_PORT=$(grep -Poz '(?s)\[misc\].*?\port\s*=\K(\N+)' /config/sabnzbd.ini 2>/dev/null | tr -d '\0" ')
