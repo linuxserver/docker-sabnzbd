@@ -41,6 +41,7 @@ feedparser              6.0.14            python
 feedparser-sgmllib      2.1.0             python                   
 findutils               4.10.0-r1         apk                      
 gdbm                    1.26-r0           apk                      
+grep                    3.12-r0           apk                      
 guessit                 4.5.5             python                   
 gui                     UNKNOWN           binary                   
 gui-32                  UNKNOWN           binary                   
@@ -90,6 +91,7 @@ oauthlib                4.0.1             python
 oniguruma               6.9.10-r0         apk                      
 packaging               26.3              python                   
 paho-mqtt               2.2.0             python                   
+pcre2                   10.49-r0          apk                      
 pip                     26.3.1            python                   
 platformdirs            4.4.0             python                   
 procps-ng               4.0.6-r0          apk                      
