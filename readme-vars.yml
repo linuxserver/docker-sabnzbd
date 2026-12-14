@@ -82,6 +82,7 @@ init_diagram: |
   "sabnzbd:unstable" <- Base Images
 # changelog
 changelogs:
+  - {date: "14.12.26:", desc: "Stop building par2cmdline as it's now bundled with SABnzbd"}
   - {date: "04.07.26:", desc: "Rebase to Alpine 3.24"}
   - {date: "28.12.25:", desc: "Rebase to Alpine 3.23. Add RISCV build."}
   - {date: "05.07.25:", desc: "Rebase to Alpine 3.22."}
