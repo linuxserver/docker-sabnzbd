@@ -1,5 +1,5 @@
 NAME                    VERSION           TYPE                    
-7-Zip                   26.06             binary                   
+7-Zip                   26.07             binary                   
 7zip                    26.01-r0          apk                      
 NSIS StdUtils plug-in   1.1.4.0           binary                   
 Simple Launcher         1.1.0.14          binary  (+5 duplicates)  
@@ -15,7 +15,6 @@ autocommand             2.2.2             python
 babelfish               0.6.1             python                   
 backports-tarfile       1.2.0             python                   
 bash                    5.3.9-r1          apk                      
-blinker                 1.9.0             python                   
 brotli-libs             1.2.1-r0          apk                      
 busybox                 1.37.0-r35        apk                      
 busybox-binsh           1.37.0-r35        apk                      
@@ -84,7 +83,7 @@ markdown                3.11.4            python
 more-itertools          10.8.0            python                   
 more-itertools          11.2.1            python                   
 mpdecimal               4.0.1-r0          apk                      
-musl                    1.2.6-r3          apk                      
+musl                    1.2.6-r5          apk                      
 musl-utils              1.2.6-r3          apk                      
 ncurses-terminfo-base   6.6_p20260516-r0  apk                      
 netcat-openbsd          1.234.1-r0        apk                      
@@ -102,7 +101,6 @@ procps-ng               4.0.6-r0          apk
 puremagic               2.3.0             python                   
 pyc                     3.14.11-r0        apk                      
 pycparser               3.12              python                   
-pyjwt                   2.15.1            python                   
 pysocks                 1.7.1             python                   
 python-dateutil         4.0.0             python                   
 python-multipart        0.0.34            python                   
